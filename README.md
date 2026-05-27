@@ -1,86 +1,84 @@
-## Dokumentasi
+# BinusFlow
 
-A modern task management web application built with React, TypeScript, and Vite.
+A modern, responsive Kanban-style task management web application built with React, TypeScript, and Vite.
 
-## Fitur Utama
+## 🚀 Key Features
 
-- **Dashboard**: 3 column to do , progress , done
-- **Task Management**: Create, view, delete tasks with custom colors
-- **Drag & Drop**: Move tasks between columns by dragging
-- **Search**: Real-time search by title or description
-- **Color Configuration**: Add and manage custom colors for tasks
-- **Responsive Design**: Works on desktop and mobile devices
+- **Kanban Dashboard**: Organize tasks across three columns: To Do, In Progress, and Done.
+- **Task Management**: Seamlessly create, view, and delete tasks.
+- **Drag & Drop**: Intuitively move tasks between status columns using drag-and-drop.
+- **Real-time Search**: Instantly filter tasks by title or description.
+- **Custom Color Configuration**: Add and manage custom colors to categorize tasks visually.
+- **Responsive Design**: Fully optimized for both desktop and mobile experiences.
 
-## Teknologi yang dipakai 
+## 🛠️ Tech Stack
 
-- React 18 with TypeScript
-- Vite for build tooling
-- Zustand for state management
-- React Router for routing
-- React Beautiful DnD for drag and drop
-- Bootstrap for styling
+- **Framework**: React 18
+- **Language**: TypeScript
+- **Build Tool**: Vite
+- **State Management**: Zustand
+- **Routing**: React Router
+- **Interactivity**: React Beautiful DnD (Drag and Drop)
+- **Styling**: Bootstrap & Custom CSS
 
-## Quickstart 
+## 📦 Quickstart
 
-## Instalasi modul
+### Prerequisites
+Ensure you have [Node.js](https://nodejs.org/) installed on your machine.
+
+### Installation
+Clone the repository and install the dependencies:
 ```bash
 npm install
 ```
 
-### Run versi develop
-
+### Development Server
+Run the app in development mode:
 ```bash
 npm run dev
 ```
+The application will be available at [http://localhost:5173](http://localhost:5173).
 
-The application will be available at `http://localhost:5173`
-
-### Untuk building 
-
+### Building for Production
+Create an optimized production build:
 ```bash
 npm run build
 ```
 
 ### Preview Production Build
-
+Preview the built application locally:
 ```bash
 npm run preview
 ```
 
-## Project Structure
+## 📁 Project Structure
 
-```
+```text
 src/
-  components/
-    Sidebar/          # Navigation sidebar
-    Toolbar/          # Top toolbar with search and actions
-    TaskCard/         # Individual task card component
-    ModalCreateTask/  # Modal for creating new tasks
-    ModalViewTask/    # Modal for viewing task details
-    ModalDeleteTask/  # Modal for confirming task deletion
-    ModalDeleteAll/   # Modal for deleting all tasks
-    ModalAddColor/    # Modal for adding new colors
-  pages/
-    Dashboard/        # Main dashboard with Kanban board
-    Configuration/    # Color configuration page
-  store/
-    taskStore.ts      # Zustand store for tasks
-    colorStore.ts     # Zustand store for colors
-  types/
-    index.ts          # TypeScript type definitions
-  utils/
-    index.ts          # Utility functions
-  App.tsx             # Main app component
-  main.tsx            # Application entry point
+  ├── components/
+  │   ├── Sidebar/          # Navigation sidebar
+  │   ├── Toolbar/          # Top toolbar with search and core actions
+  │   ├── TaskCard/         # Individual task card component
+  │   └── Modals/           # Application modals (Create, View, Delete, Add Color)
+  ├── pages/
+  │   ├── Dashboard/        # Main Kanban board interface
+  │   └── Configuration/    # Color management settings
+  ├── store/
+  │   ├── taskStore.ts      # Zustand state for tasks
+  │   └── colorStore.ts     # Zustand state for color configurations
+  ├── types/
+  │   └── index.ts          # Global TypeScript interfaces
+  ├── utils/
+  │   └── index.ts          # Shared utility functions
+  ├── App.tsx               # Root application component
+  └── main.tsx              # Application entry point
 ```
 
-## Usage
+## 💡 Usage Guide
 
-1. **Create a Task**: Click the "+" button in the toolbar
-2. **View a Task**: Click a task card once to enlarge, click again to view details
-3. **Delete a Task**: Click a task to enlarge, then click the red delete button
-4. **Move a Task**: Drag and drop a task to a different column
-5. **Search Tasks**: Type in the search bar to filter tasks in real-time
-6. **Add Colors**: Go to Configuration page and add custom hex colors
-7. **Delete All Tasks**: Click the trash icon in the toolbar
-
+1. **Create a Task**: Click the **"+"** button in the top toolbar.
+2. **Move a Task**: Click and drag a task card to move it between columns.
+3. **View Details**: Click a task card once to expand it, and click again to view full details.
+4. **Delete a Task**: Expand a task card and click the red delete button. To delete all tasks, click the trash icon in the toolbar.
+5. **Search Tasks**: Use the search bar in the toolbar to filter tasks instantly.
+6. **Customize Colors**: Navigate to the Configuration page to add and manage custom hex colors for your tasks.
