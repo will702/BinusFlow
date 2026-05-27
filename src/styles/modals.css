@@ -1,0 +1,456 @@
+/* ============================================
+   GLOBAL MODAL DESIGN SYSTEM
+   Shared styles for all modals in BinusFlow
+   ============================================ */
+
+/* Overlay - Fullscreen backdrop */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* Modal Container - Blue background, consistent across all modals */
+.modal-overlay .modal-content {
+  background: #0033ff !important;
+  background-color: #0033ff !important;
+  opacity: 1 !important;
+  border-radius: 24px;
+  padding: 48px 32px;
+  width: 60%;
+  max-width: 720px;
+  color: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .modal-overlay .modal-content {
+    width: calc(100% - 32px);
+    padding: 32px 24px;
+    margin: 16px;
+    background: #0033ff !important;
+    background-color: #0033ff !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Modal Fields */
+.modal-field {
+  margin-bottom: 20px;
+}
+
+.modal-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: white;
+  font-size: 16px;
+}
+
+.modal-input,
+.modal-textarea,
+.modal-select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  background-color: #f5f5dc;
+  color: #000;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.modal-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.modal-select {
+  cursor: pointer;
+}
+
+.modal-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Modal Message */
+.modal-message {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.modal-message p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: white;
+}
+
+.warning-text {
+  color: #ff4b4b;
+  font-weight: 400;
+}
+
+/* Modal Actions - Button Container */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* Shared Button Base Styles */
+.modal-btn {
+  padding: 10px 32px;
+  border: none;
+  border-radius: 999px; /* Pill shape */
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  outline: none;
+}
+
+.modal-btn:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.modal-btn:active {
+  transform: scale(0.98);
+}
+
+/* Cancel Button */
+.btn-cancel {
+  background-color: #fff5d9; /* Off-white / light cream */
+  color: #0033ff; /* Blue text */
+}
+
+.btn-cancel:hover {
+  background-color: #ffe8a3;
+}
+
+/* Save Button */
+.btn-save {
+  background-color: #00d38f; /* Green/teal */
+  color: white;
+}
+
+.btn-save:hover:not(:disabled) {
+  background-color: #00b877;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Danger/Delete Button */
+.btn-danger {
+  background-color: #dc2626; /* Red */
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+/* Close Button */
+.btn-close {
+  background-color: #fff5d9;
+  color: #0033ff;
+}
+
+.btn-close:hover {
+  background-color: #ffe8a3;
+}
+
+/* Color Picker Styles */
+.color-picker-container {
+  position: relative;
+}
+
+.color-preview {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid white;
+  display: inline-block;
+}
+
+.color-picker-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 10px;
+  background-color: #0033ff;
+  border-radius: 12px;
+  padding: 15px;
+  z-index: 10;
+  min-width: 200px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.color-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  border: 2px solid transparent;
+  transition: border 0.2s;
+}
+
+.color-option i {
+  font-size: 1.2rem;
+}
+
+.color-option:hover {
+  border-color: white;
+}
+
+.color-option.selected {
+  border-color: white;
+}
+
+.color-picker-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin: 15px 0;
+}
+
+.color-picker-empty {
+  height: 60px;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: white;
+}
+
+/* Preview Container */
+.preview-container {
+  margin-top: 10px;
+}
+
+.color-preview-box {
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.color-preview-box-modal {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.no-preview {
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+  background-color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.no-preview-modal {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  border: 2px dashed white;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 500;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* Color Input Group */
+.color-input-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.color-text-input {
+  flex: 1;
+}
+
+.color-picker-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.color-picker-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.color-picker-label {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #f5f5dc;
+  border: 2px solid rgba(0, 51, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #0033ff;
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.color-picker-wrapper:hover .color-picker-label {
+  background-color: #ffe8a3;
+  border-color: #0033ff;
+  transform: scale(1.05);
+}
+
+.color-picker-wrapper:active .color-picker-label {
+  transform: scale(0.95);
+}
+
+.random-color-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f5f5dc;
+  color: #0033ff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.random-color-btn:hover {
+  background-color: #ffe8a3;
+  transform: scale(1.05);
+}
+
+.random-color-btn:active {
+  transform: scale(0.95);
+}
+
+.random-color-btn i {
+  font-size: 16px;
+}
+
+/* Modal Close X Button (top right) */
+.modal-close-x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  z-index: 10;
+  padding: 0;
+}
+
+.modal-close-x:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.modal-close-x:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.modal-close-x:active {
+  transform: scale(0.95);
+}
+
+/* Modal Title */
+.modal-title {
+  margin: 0 0 24px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+}
+
+/* Fullscreen Modal */
+.modal-overlay .modal-content-fullscreen {
+  width: 90%;
+  max-width: 1200px;
+  padding: 60px 40px;
+  background: #0033ff !important;
+  background-color: #0033ff !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+  .modal-overlay .modal-content-fullscreen {
+    width: calc(100% - 32px);
+    padding: 32px 24px;
+    background: #0033ff !important;
+    background-color: #0033ff !important;
+    opacity: 1 !important;
+  }
+}
+

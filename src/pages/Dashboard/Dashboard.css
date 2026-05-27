@@ -1,0 +1,127 @@
+.dashboard {
+  flex: 1;
+  padding: 24px;
+  background-color: #FF7F2A;
+  min-height: calc(100vh - 100px);
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  height: 100%;
+  align-items: start;
+}
+
+.column {
+  background-color: #FFF5D9;
+  border-radius: 24px;
+  padding: 20px;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.column-icon {
+  font-size: 1.2rem;
+  color: #333;
+  display: inline-block;
+}
+
+.column-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.column-content {
+  flex: 1;
+  min-height: 100px;
+  transition: background-color 0.2s;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  align-content: start;
+  overflow-y: auto;
+  max-height: calc(100vh - 250px);
+  padding-right: 4px;
+}
+
+.column-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.column-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.column-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.column-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.column-content.dragging-over {
+  background-color: rgba(0, 51, 255, 0.1);
+  border-radius: 12px;
+  border: 2px dashed rgba(0, 51, 255, 0.4);
+}
+
+.dragging {
+  opacity: 0.7;
+  transform: rotate(2deg) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+@media (max-width: 1024px) {
+  .board {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .column {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+  }
+  
+  .board {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .column {
+    padding: 16px;
+    min-height: 300px;
+  }
+  
+  .column-content {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
